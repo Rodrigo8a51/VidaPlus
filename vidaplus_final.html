@@ -1,0 +1,719 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --v:#7C3AED;--v2:#6D28D9;--v3:#EDE9FE;--v4:#C4B5FD;
+  --g:#059669;--g2:#D1FAE5;
+  --a:#D97706;--a2:#FEF3C7;
+  --p:#DB2777;--p2:#FCE7F3;
+  --b:#2563EB;--b2:#DBEAFE;
+  --bg:#F5F0FF;--bg2:#EDE8FF;
+  --card:#FFFFFF;--text:#1E1040;--muted:#7B6EA0;
+  --border:rgba(109,40,217,0.13);--border2:rgba(109,40,217,0.25);
+  --font-head:'Nunito',sans-serif;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --radius:14px;--radius-lg:20px;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;}
+
+.shell{display:flex;min-height:720px;width:100%;}
+
+/* ── SIDEBAR ── */
+.sidebar{width:230px;flex-shrink:0;background:var(--card);border-right:1.5px solid var(--border2);display:flex;flex-direction:column;}
+.brand{padding:24px 18px 16px;border-bottom:1px solid var(--border);}
+.brand-name{font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--v2);letter-spacing:-0.5px;}
+.brand-name span{color:var(--g);}
+.brand-sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:500;}
+
+.user-card{margin:16px 14px 10px;background:var(--v3);border-radius:var(--radius);padding:16px;}
+.user-avatar{width:44px;height:44px;border-radius:50%;background:var(--v2);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px;}
+.user-name-s{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--v2);}
+.user-level{font-size:12px;color:var(--muted);font-weight:500;margin-top:1px;}
+.xp-mini{margin-top:10px;}
+.xp-mini-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600;}
+.xp-track{height:7px;background:rgba(109,40,217,0.15);border-radius:10px;overflow:hidden;}
+.xp-fill{height:100%;background:var(--v2);border-radius:10px;transition:width .5s;}
+
+.streak-s{margin:0 14px 12px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:8px;}
+.streak-s .num{font-family:var(--font-head);font-size:24px;font-weight:900;color:#C2410C;}
+.streak-s .lbl{font-size:12px;color:#92400E;line-height:1.4;font-weight:600;}
+
+.sidenav{flex:1;padding:10px 12px;}
+.sidenav-section{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:12px 8px 5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius);cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:3px;transition:all .15s;border:none;background:none;width:100%;font-family:var(--font-body);text-align:left;}
+.nav-item i{font-size:18px;}
+.nav-item:hover{background:var(--v3);color:var(--v2);}
+.nav-item.active{background:var(--v2);color:#fff;}
+
+/* ── TOPBAR ── */
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.topbar{background:var(--card);border-bottom:1.5px solid var(--border2);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.page-title{font-family:var(--font-head);font-size:20px;font-weight:900;color:var(--text);letter-spacing:-0.3px;}
+.page-title span{color:var(--v2);}
+.badge-pill{background:var(--v3);color:var(--v2);font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;padding:28px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── WELCOME ── */
+.welcome-hero{background:var(--v2);border-radius:var(--radius-lg);padding:32px;margin-bottom:24px;position:relative;overflow:hidden;}
+.welcome-hero::after{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.hero-eyebrow{font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--v4);margin-bottom:8px;}
+.hero-h1{font-family:var(--font-head);font-size:30px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:10px;letter-spacing:-0.5px;}
+.hero-h1 em{color:var(--v4);font-style:normal;}
+.hero-p{font-size:14px;color:rgba(255,255,255,0.78);line-height:1.75;max-width:480px;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.chip{background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#fff;}
+
+.welcome-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+.wtab{padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;background:var(--card);border:1.5px solid var(--border2);color:var(--muted);cursor:pointer;font-family:var(--font-body);transition:all .15s;}
+.wtab.active{background:var(--v2);border-color:var(--v2);color:#fff;}
+.wtab:hover:not(.active){background:var(--v3);color:var(--v2);}
+.wslide{display:none;}
+.wslide.active{display:block;}
+
+/* cards */
+.two-col-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.three-col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.info-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;}
+.tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:12px;}
+.tag.v{background:var(--v3);color:var(--v2);}
+.tag.g{background:var(--g2);color:#065F46;}
+.tag.a{background:var(--a2);color:#92400E;}
+.tag.p{background:var(--p2);color:#9D174D;}
+.tag.b{background:var(--b2);color:#1E40AF;}
+.ic-title{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--text);margin-bottom:6px;}
+.ic-body{font-size:13px;color:var(--muted);line-height:1.75;}
+
+.ibox{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:12px;}
+.ibox.v{background:var(--v3);}
+.ibox.g{background:var(--g2);}
+.ibox.a{background:var(--a2);}
+.ibox.p{background:var(--p2);}
+.ibox.b{background:var(--b2);}
+
+.sec-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.sec-h{font-family:var(--font-head);font-size:19px;font-weight:900;color:var(--text);margin-bottom:12px;letter-spacing:-0.3px;}
+.sec-h em{font-style:normal;}
+.sec-p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+
+.res-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.res-row:last-child{border-bottom:none;}
+.res-num{font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--v2);min-width:34px;}
+.res-text strong{display:block;font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.res-text span{font-size:12px;color:var(--muted);line-height:1.6;}
+
+.bib-item{border-left:3px solid var(--v3);padding:8px 0 8px 14px;margin-bottom:12px;border-radius:0;}
+.bib-org{font-size:12px;font-weight:800;color:var(--v2);margin-bottom:3px;}
+.bib-title{font-size:13px;color:var(--text);margin-bottom:2px;font-weight:500;}
+.bib-detail{font-size:11px;color:var(--muted);}
+
+/* ── APP TIPS ── */
+.tip-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:14px;}
+.tip-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+.tip-tag.purple{background:var(--v3);color:var(--v2);}
+.tip-tag.green{background:var(--g2);color:#065F46;}
+.tip-tag.amber{background:var(--a2);color:#92400E;}
+.tip-tag.pink{background:var(--p2);color:#9D174D;}
+.tip-tag.blue{background:var(--b2);color:#1E40AF;}
+.tip-title{font-family:var(--font-head);font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px;}
+.tip-body{font-size:14px;color:var(--muted);line-height:1.75;}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+.refresh-btn{width:100%;padding:13px;background:var(--v3);border:1.5px solid var(--v);border-radius:var(--radius);color:var(--v2);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-body);margin-bottom:20px;transition:background .15s;}
+.refresh-btn:hover{background:#DDD6FE;}
+
+/* ── HÁBITOS ── */
+.habits-list{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+.habit-row{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;}
+.habit-row.done{border-color:var(--g);background:#F0FDF4;}
+.habit-icon2{width:44px;height:44px;border-radius:13px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.habit-name{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--text);}
+.habit-row.done .habit-name{text-decoration:line-through;opacity:.55;}
+.habit-sub{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;}
+.habit-check{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);background:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+.habit-row.done .habit-check{background:var(--g);border-color:var(--g);color:#fff;}
+
+.add-btn2{width:100%;padding:14px;background:var(--v3);border:1.5px dashed var(--v);border-radius:var(--radius);color:var(--v2);font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-body);transition:background .15s;}
+.add-btn2:hover{background:#DDD6FE;}
+.add-form2{background:var(--card);border:1.5px solid var(--border2);border-radius:var(--radius);padding:18px;margin-bottom:14px;display:none;}
+.add-form2.open{display:block;}
+.add-form2 input,.add-form2 select{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;font-family:var(--font-body);margin-bottom:10px;outline:none;}
+.form-row{display:flex;gap:10px;}
+.btn-ok{flex:1;padding:11px;background:var(--v2);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--font-body);}
+.btn-cancel{padding:11px 16px;background:transparent;border:1px solid var(--border2);border-radius:10px;color:var(--muted);font-size:14px;cursor:pointer;font-family:var(--font-body);}
+
+/* ── PROGRESO ── */
+.stats-grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card2{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;}
+.stat-num2{font-family:var(--font-head);font-size:32px;font-weight:900;letter-spacing:-1px;}
+.stat-lbl2{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600;}
+.week-grid2{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:22px;}
+.day-dot2{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);background:var(--card);border:1.5px solid var(--border);gap:4px;font-weight:600;}
+.day-dot2.done{background:var(--g2);border-color:var(--g);color:#065F46;}
+.day-dot2.today{border-color:var(--v);color:var(--v2);}
+.day-dot2 span:first-child{font-size:15px;}
+.prog-item2{margin-bottom:16px;}
+.prog-label2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;font-weight:600;}
+.prog-track2{height:10px;background:var(--bg2);border-radius:10px;overflow:hidden;}
+.prog-fill2{height:100%;border-radius:10px;transition:width .8s;}
+
+/* ── PERFIL ── */
+.profile-top{display:flex;align-items:center;gap:22px;padding-bottom:22px;border-bottom:1px solid var(--border);margin-bottom:22px;}
+.avatar-big{width:76px;height:76px;border-radius:50%;background:var(--v3);border:3px solid var(--v);display:flex;align-items:center;justify-content:center;font-size:30px;}
+.pname{font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--text);}
+.plevel{font-size:13px;color:var(--v2);margin-top:3px;font-weight:700;}
+.name-edit2{display:flex;gap:10px;margin-bottom:18px;}
+.name-edit2 input{flex:1;padding:11px 14px;background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;font-family:var(--font-body);outline:none;}
+.badge-grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.badge2{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 12px;text-align:center;}
+.badge2-icon{font-size:28px;margin-bottom:7px;}
+.badge2-name{font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--text);margin-bottom:2px;}
+.badge2-sub{font-size:11px;color:var(--muted);font-weight:500;}
+.badge2.locked{opacity:.4;}
+
+/* ── RESET BUTTON ── */
+.reset-btn{width:100%;margin-top:6px;padding:13px;background:transparent;border:1.5px solid #FCA5A5;border-radius:var(--radius);color:#DC2626;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-body);transition:all .15s;}
+.reset-btn:hover{background:#FEF2F2;border-color:#DC2626;}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--card);border-radius:var(--radius-lg);padding:32px 28px;max-width:340px;width:90%;text-align:center;transform:scale(.95);transition:transform .2s;}
+.modal-overlay.open .modal-box{transform:scale(1);}
+.modal-icon{font-size:40px;margin-bottom:12px;}
+.modal-title{font-family:var(--font-head);font-size:20px;font-weight:900;color:var(--text);margin-bottom:8px;}
+.modal-body{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:22px;}
+.modal-actions{display:flex;gap:10px;}
+.modal-cancel{flex:1;padding:12px;background:var(--bg);border:1.5px solid var(--border2);border-radius:10px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font-body);}
+.modal-confirm{flex:1;padding:12px;background:#DC2626;border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font-body);}
+.modal-confirm:hover{background:#B91C1C;}
+
+.cta-block{background:var(--v2);border-radius:var(--radius);padding:24px;text-align:center;margin-top:20px;}
+.cta-block .ct{font-family:var(--font-head);font-size:19px;font-weight:900;color:#fff;margin-bottom:8px;}
+.cta-block .cp{font-size:13px;color:rgba(255,255,255,.78);margin-bottom:14px;line-height:1.75;}
+.cta-block button{background:#fff;color:var(--v2);font-weight:800;font-size:14px;padding:11px 26px;border-radius:20px;border:none;cursor:pointer;font-family:var(--font-body);}
+
+.toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 22px;border-radius:20px;font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:50;}
+.toast.show{opacity:1;}
+
+/* ── DAILY PROGRESS BAR ── */
+.day-progress-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;}
+.day-progress-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.day-progress-title{font-family:var(--font-head);font-weight:800;font-size:15px;color:var(--text);}
+.day-progress-pct{font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--v2);}
+.day-track{height:14px;background:var(--bg2);border-radius:20px;overflow:hidden;position:relative;}
+.day-fill{height:100%;border-radius:20px;transition:width .6s cubic-bezier(.4,0,.2,1);background:linear-gradient(90deg,var(--v2),var(--p));}
+.day-fill.complete{background:linear-gradient(90deg,var(--g),#22D3EE);}
+.day-progress-msg{font-size:12px;color:var(--muted);margin-top:8px;font-weight:500;text-align:center;}
+
+/* ── OVERALL PROGRESS RING ── */
+.overall-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:22px;display:flex;align-items:center;gap:24px;}
+.ring-wrap{flex-shrink:0;position:relative;width:96px;height:96px;}
+.ring-wrap svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--bg2);stroke-width:10;}
+.ring-fg{fill:none;stroke:var(--v2);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1);}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-family:var(--font-head);font-size:20px;font-weight:900;color:var(--v2);line-height:1;}
+.ring-sub{font-size:10px;color:var(--muted);font-weight:600;margin-top:2px;}
+.overall-info{flex:1;}
+.overall-title{font-family:var(--font-head);font-size:16px;font-weight:900;color:var(--text);margin-bottom:4px;}
+.overall-sub{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+.mini-stats{display:flex;gap:12px;flex-wrap:wrap;}
+.mini-stat{text-align:center;background:var(--bg);border-radius:10px;padding:8px 12px;}
+.mini-stat .mn{font-family:var(--font-head);font-size:16px;font-weight:900;color:var(--v2);}
+.mini-stat .ml{font-size:10px;color:var(--muted);font-weight:600;}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">VidaPlus — app de calidad de vida para jóvenes de 13 a 15 años</h2>
+
+<div class="shell" style="position:relative;">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-name">Vida<span>Plus</span></div>
+      <div class="brand-sub">Calidad de vida joven</div>
+    </div>
+    <div class="user-card">
+      <div class="user-avatar">🌟</div>
+      <div class="user-name-s" id="sb-name">Soy nuevo</div>
+      <div class="user-level">Nivel <span id="sb-level">1</span></div>
+      <div class="xp-mini">
+        <div class="xp-mini-label"><span style="color:var(--v2);">XP</span><span id="sb-xp">0/100</span></div>
+        <div class="xp-track"><div class="xp-fill" id="sb-xp-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="streak-s">
+      <i class="ti ti-flame" style="color:#C2410C;font-size:22px;" aria-hidden="true"></i>
+      <div><div class="num" id="sb-streak">0</div><div class="lbl">días de racha</div></div>
+    </div>
+    <nav class="sidenav">
+      <div class="sidenav-section">Bienvenida</div>
+      <button class="nav-item active" onclick="goPage('bienvenida',this)"><i class="ti ti-sparkles" aria-hidden="true"></i>Presentación</button>
+      <div class="sidenav-section">App</div>
+      <button class="nav-item" onclick="goPage('inicio',this)"><i class="ti ti-bulb" aria-hidden="true"></i>Tips del día</button>
+      <button class="nav-item" onclick="goPage('habitos',this)"><i class="ti ti-checkbox" aria-hidden="true"></i>Mis hábitos</button>
+      <button class="nav-item" onclick="goPage('progreso',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i>Mi progreso</button>
+      <button class="nav-item" onclick="goPage('perfil',this)"><i class="ti ti-user" aria-hidden="true"></i>Mi perfil</button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="page-title" id="topbar-title">Presentación <span>VidaPlus</span></div>
+      <div class="badge-pill" id="topbar-badge">🌱 Explorador</div>
+    </div>
+
+    <div class="content">
+
+      <!-- BIENVENIDA -->
+      <div class="page active" id="p-bienvenida">
+        <div class="welcome-hero">
+          <div class="hero-eyebrow">VidaPlus · Calidad de vida</div>
+          <div class="hero-h1">Hábitos reales para<br><em>jóvenes reales</em></div>
+          <div class="hero-p">Una plataforma diseñada para ti: consejos frescos, seguimiento de hábitos y motivación real para vivir mejor desde los 13 años.</div>
+          <div class="hero-chips">
+            <div class="chip">🧠 Salud mental</div>
+            <div class="chip">💪 Cuerpo activo</div>
+            <div class="chip">🎯 Hábitos reales</div>
+            <div class="chip">📈 Tu progreso</div>
+          </div>
+        </div>
+
+        <div class="welcome-tabs">
+          <button class="wtab active" onclick="goWSlide(0,this)">📋 Presentación</button>
+          <button class="wtab" onclick="goWSlide(1,this)">🎯 Introducción</button>
+          <button class="wtab" onclick="goWSlide(2,this)">📦 Contenido</button>
+          <button class="wtab" onclick="goWSlide(3,this)">👥 Características</button>
+          <button class="wtab" onclick="goWSlide(4,this)">🏆 Resultados</button>
+          <button class="wtab" onclick="goWSlide(5,this)">📚 Bibliografía</button>
+        </div>
+
+        <div class="wslide active" id="ws-0">
+          <div class="sec-label">01 · ¿Qué es VidaPlus?</div>
+          <div class="sec-h">Una app que cambia tu <em style="color:var(--v2);">rutina</em></div>
+          <div class="sec-p">VidaPlus es una aplicación interactiva para adolescentes de 13 a 15 años que quieren mejorar su calidad de vida de forma divertida, constante y con resultados reales.</div>
+          <div class="three-col-grid">
+            <div class="info-card"><div class="tag v">Hábitos</div><div class="ibox v"><i class="ti ti-checkbox" style="color:var(--v2);" aria-hidden="true"></i></div><div class="ic-title">Seguimiento diario</div><div class="ic-body">Pequeños cambios que construyen grandes resultados con el paso del tiempo.</div></div>
+            <div class="info-card"><div class="tag g">Consejos</div><div class="ibox g"><i class="ti ti-bulb" style="color:var(--g);" aria-hidden="true"></i></div><div class="ic-title">Tips diarios</div><div class="ic-body">Un consejo nuevo cada día sobre salud mental, física, emocional y digital.</div></div>
+            <div class="info-card"><div class="tag a">Logros</div><div class="ibox a"><i class="ti ti-trophy" style="color:var(--a);" aria-hidden="true"></i></div><div class="ic-title">XP y medallas</div><div class="ic-body">Gana XP, sube de nivel y desbloquea medallas por tu esfuerzo.</div></div>
+          </div>
+        </div>
+
+        <div class="wslide" id="ws-1">
+          <div class="sec-label">02 · Introducción con objetivo</div>
+          <div class="sec-h">¿Para qué <em style="color:var(--g);">existe</em>?</div>
+          <div class="sec-p">La adolescencia es la etapa más decisiva para formar hábitos que durarán toda la vida. Muchos jóvenes no cuentan con herramientas cercanas y motivadoras para cuidarse.</div>
+          <div class="info-card" style="border-left:4px solid var(--v2);border-radius:0 var(--radius) var(--radius) 0;margin-bottom:20px;">
+            <div class="tag v">Objetivo general</div>
+            <div class="ic-body" style="font-size:14px;color:var(--text);">Proporcionar a jóvenes de 13 a 15 años una plataforma digital que les permita construir hábitos saludables, desarrollar su autoconocimiento y mejorar su bienestar integral de manera constante y motivadora.</div>
+          </div>
+          <div class="three-col-grid">
+            <div class="info-card"><div class="ibox p"><i class="ti ti-shield-check" style="color:var(--p);" aria-hidden="true"></i></div><div class="ic-title">Prevenir</div><div class="ic-body">Hábitos dañinos, sedentarismo y dependencia digital antes de que se vuelvan crónicos.</div></div>
+            <div class="info-card"><div class="ibox b"><i class="ti ti-bolt" style="color:var(--b);" aria-hidden="true"></i></div><div class="ic-title">Empoderar</div><div class="ic-body">Dar a cada joven herramientas para tomar decisiones más conscientes sobre su salud.</div></div>
+            <div class="info-card"><div class="ibox g"><i class="ti ti-repeat" style="color:var(--g);" aria-hidden="true"></i></div><div class="ic-title">Sostener</div><div class="ic-body">Gamificación: rachas, XP y logros que hacen que continuar sea emocionante.</div></div>
+          </div>
+        </div>
+
+        <div class="wslide" id="ws-2">
+          <div class="sec-label">03 · Contenido de la app</div>
+          <div class="sec-h">Cuatro <em style="color:var(--a);">módulos</em> de bienestar</div>
+          <div class="two-col-grid">
+            <div class="info-card"><div class="tag v">Módulo 1</div><div class="ic-title">💡 Tips del día</div><div class="ic-body" style="margin-top:6px;">Consejos diarios sobre salud mental, sueño, alimentación, redes sociales y autoestima. Lenguaje joven y directo.</div></div>
+            <div class="info-card"><div class="tag g">Módulo 2</div><div class="ic-title">✅ Seguimiento de hábitos</div><div class="ic-body" style="margin-top:6px;">Registro personal configurable. Hábitos prediseñados más la posibilidad de agregar los propios.</div></div>
+            <div class="info-card"><div class="tag a">Módulo 3</div><div class="ic-title">📊 Progreso y estadísticas</div><div class="ic-body" style="margin-top:6px;">Vista semanal, racha de días, barras por categoría (mental, físico, personal), XP y nivel actual.</div></div>
+            <div class="info-card"><div class="tag p">Módulo 4</div><div class="ic-title">🏅 Perfil y logros</div><div class="ic-body" style="margin-top:6px;">Identidad personal, sistema de badges desbloqueables y seguimiento de nivel de bienestar.</div></div>
+          </div>
+        </div>
+
+        <div class="wslide" id="ws-3">
+          <div class="sec-label">04 · Características y público</div>
+          <div class="sec-h">¿A quién va <em style="color:var(--p);">dirigido</em>?</div>
+          <div class="two-col-grid" style="margin-bottom:20px;">
+            <div class="info-card"><div class="tag p">Usuario principal</div><div class="ic-body" style="line-height:2.1;font-size:14px;">Jóvenes de 13 a 15 años<br>Estudiantes de secundaria<br>Cualquier contexto socioeconómico</div></div>
+            <div class="info-card"><div class="tag b">Usuario secundario</div><div class="ic-body" style="line-height:2.1;font-size:14px;">Docentes y orientadores<br>Padres y tutores<br>Psicólogos escolares</div></div>
+          </div>
+          <div class="sec-label">Características clave</div>
+          <div style="height:12px;"></div>
+          <div class="three-col-grid">
+            <div class="info-card"><div class="ibox v"><i class="ti ti-writing" style="color:var(--v2);" aria-hidden="true"></i></div><div class="ic-title">Redacción adecuada</div><div class="ic-body">Lenguaje claro, informal y empático. Sin tecnicismos. Los jóvenes se identifican.</div></div>
+            <div class="info-card"><div class="ibox g"><i class="ti ti-photo" style="color:var(--g);" aria-hidden="true"></i></div><div class="ic-title">Imagen acorde</div><div class="ic-body">Diseño vibrante con iconografía moderna que refuerza cada mensaje de forma visual.</div></div>
+            <div class="info-card"><div class="ibox a"><i class="ti ti-device-mobile" style="color:var(--a);" aria-hidden="true"></i></div><div class="ic-title">Diseño responsive</div><div class="ic-body">Funciona en celular y computadora. Navegación intuitiva sin curva de aprendizaje.</div></div>
+          </div>
+        </div>
+
+        <div class="wslide" id="ws-4">
+          <div class="sec-label">05 · Resultados esperados</div>
+          <div class="sec-h">¿Qué se <em style="color:var(--b);">espera</em> lograr?</div>
+          <div class="sec-p">Con uso constante de 30 días o más, VidaPlus busca cambios medibles en tres horizontes de tiempo.</div>
+          <div class="three-col-grid">
+            <div class="info-card"><div class="tag b">Corto plazo · 1–4 semanas</div><div class="res-row"><div class="res-num">01</div><div class="res-text"><strong>Al menos 3 hábitos incorporados</strong><span>El usuario los convierte en parte de su rutina diaria.</span></div></div><div class="res-row"><div class="res-num">02</div><div class="res-text"><strong>Mayor consciencia cotidiana</strong><span>Nota el impacto del sueño, la alimentación y el tiempo en pantalla.</span></div></div></div>
+            <div class="info-card"><div class="tag g">Mediano plazo · 1–3 meses</div><div class="res-row"><div class="res-num">03</div><div class="res-text"><strong>Mejor sueño y más energía</strong><span>Reportado a través de hábitos registrados consistentemente.</span></div></div><div class="res-row"><div class="res-num">04</div><div class="res-text"><strong>Mayor autoestima</strong><span>Los logros refuerzan una imagen positiva de sí mismo.</span></div></div></div>
+            <div class="info-card"><div class="tag p">Largo plazo · 3+ meses</div><div class="res-row"><div class="res-num">05</div><div class="res-text"><strong>Identidad de autocuidado</strong><span>El bienestar deja de ser tarea y se vuelve parte de la identidad.</span></div></div><div class="res-row"><div class="res-num">06</div><div class="res-text"><strong>Mejor desempeño escolar</strong><span>El bienestar integral impacta positivamente todas las áreas.</span></div></div></div>
+          </div>
+        </div>
+
+        <div class="wslide" id="ws-5">
+          <div class="sec-label">06 · Bibliografía</div>
+          <div class="sec-h">Fuentes y <em style="color:var(--v2);">referencias</em></div>
+          <div class="sec-p">Los contenidos de VidaPlus están fundamentados en organizaciones de salud reconocidas internacionalmente.</div>
+          <div class="two-col-grid">
+            <div>
+              <div class="bib-item"><div class="bib-org">OMS — Organización Mundial de la Salud</div><div class="bib-title">Salud de los adolescentes: documentos de trabajo</div><div class="bib-detail">who.int/health-topics/adolescent-health · 2022</div></div>
+              <div class="bib-item"><div class="bib-org">UNICEF</div><div class="bib-title">Estado Mundial de la Infancia 2021: En mi mente</div><div class="bib-detail">unicef.org/es/informes · 2021</div></div>
+              <div class="bib-item"><div class="bib-org">OPS — Organización Panamericana de la Salud</div><div class="bib-title">Hábitos saludables en la adolescencia</div><div class="bib-detail">paho.org/es · 2020</div></div>
+            </div>
+            <div>
+              <div class="bib-item"><div class="bib-org">American Psychological Association</div><div class="bib-title">Health disparities in youth and families</div><div class="bib-detail">apa.org · Nebraska Symposium, 2021</div></div>
+              <div class="bib-item"><div class="bib-org">SSA — Secretaría de Salud, México</div><div class="bib-title">Programa de Acción: Salud Mental 2020–2024</div><div class="bib-detail">gob.mx/salud · 2020</div></div>
+              <div class="bib-item"><div class="bib-org">Sleep Foundation</div><div class="bib-title">How much sleep do teenagers need?</div><div class="bib-detail">sleepfoundation.org · Hirshkowitz et al., 2015</div></div>
+            </div>
+          </div>
+          <div class="cta-block">
+            <div class="ct">¿Listo para empezar?</div>
+            <div class="cp">Tu bienestar no empieza mañana.<br>Empieza hoy, con un hábito a la vez.</div>
+            <button onclick="goPage('inicio',document.querySelectorAll('.nav-item')[1])">Ir a Tips del día →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div class="page" id="p-inicio">
+        <div id="main-tip-area"></div>
+        <button class="refresh-btn" onclick="loadNewTip()"><i class="ti ti-refresh" aria-hidden="true"></i> Nuevo consejo</button>
+        <div class="sec-label" style="margin-bottom:12px;">Más consejos</div>
+        <div class="tips-grid" id="extra-tips-area"></div>
+      </div>
+
+      <!-- HÁBITOS -->
+      <div class="page" id="p-habitos">
+        <!-- Daily progress bar -->
+        <div class="day-progress-card">
+          <div class="day-progress-top">
+            <div class="day-progress-title">☀️ Progreso de hoy</div>
+            <div class="day-progress-pct" id="day-pct">0%</div>
+          </div>
+          <div class="day-track"><div class="day-fill" id="day-fill" style="width:0%"></div></div>
+          <div class="day-progress-msg" id="day-msg">Completa tus hábitos para avanzar tu racha 🔥</div>
+        </div>
+        <div class="add-form2" id="add-form">
+          <input type="text" id="new-habit-name" placeholder="Nombre del hábito (ej: Leer 20 min)" maxlength="40">
+          <select id="new-habit-icon">
+            <option value="📚">📚 Leer / estudiar</option>
+            <option value="🏃">🏃 Ejercicio</option>
+            <option value="💧">💧 Tomar agua</option>
+            <option value="😴">😴 Dormir bien</option>
+            <option value="🧘">🧘 Meditar</option>
+            <option value="📵">📵 Desconectarme</option>
+            <option value="🍎">🍎 Comer sano</option>
+            <option value="🎨">🎨 Hobby creativo</option>
+            <option value="✍️">✍️ Escribir / diario</option>
+          </select>
+          <div class="form-row">
+            <button class="btn-cancel" onclick="toggleForm()">Cancelar</button>
+            <button class="btn-ok" onclick="addHabit()">Agregar hábito</button>
+          </div>
+        </div>
+        <div class="habits-list" id="habits-grid"></div>
+        <button class="add-btn2" onclick="toggleForm()"><i class="ti ti-plus" aria-hidden="true"></i> Agregar nuevo hábito</button>
+      </div>
+
+      <!-- PROGRESO -->
+      <div class="page" id="p-progreso">
+        <!-- Overall progress ring -->
+        <div class="overall-card">
+          <div class="ring-wrap">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <circle class="ring-bg" cx="48" cy="48" r="38"/>
+              <circle class="ring-fg" id="ring-fg" cx="48" cy="48" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+            </svg>
+            <div class="ring-label">
+              <div class="ring-pct" id="ring-pct">0%</div>
+              <div class="ring-sub">global</div>
+            </div>
+          </div>
+          <div class="overall-info">
+            <div class="overall-title">Tu progreso total</div>
+            <div class="overall-sub" id="overall-msg">Cada hábito que completas suma a tu bienestar. ¡Sigue así!</div>
+            <div class="mini-stats">
+              <div class="mini-stat"><div class="mn" id="ov-days">0</div><div class="ml">días activo</div></div>
+              <div class="mini-stat"><div class="mn" id="ov-done">0</div><div class="ml">hábitos hechos</div></div>
+              <div class="mini-stat"><div class="mn" id="ov-best">0</div><div class="ml">mejor racha</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid2">
+          <div class="stat-card2"><div class="stat-num2" id="st-streak" style="color:var(--v2);">0</div><div class="stat-lbl2">🔥 Racha</div></div>
+          <div class="stat-card2"><div class="stat-num2" id="st-today" style="color:var(--g);">0</div><div class="stat-lbl2">✅ Hoy</div></div>
+          <div class="stat-card2"><div class="stat-num2" id="st-xp" style="color:var(--a);">0</div><div class="stat-lbl2">⭐ XP total</div></div>
+          <div class="stat-card2"><div class="stat-num2" id="st-lvl" style="color:var(--p);">1</div><div class="stat-lbl2">🏆 Nivel</div></div>
+        </div>
+        <div class="sec-label" style="margin-bottom:10px;">Esta semana</div>
+        <div class="week-grid2" id="week-grid"></div>
+        <div class="sec-label" style="margin-bottom:12px;">Categorías de bienestar</div>
+        <div class="prog-item2"><div class="prog-label2"><span>🧠 Mental</span><span id="pct-mental">0%</span></div><div class="prog-track2"><div class="prog-fill2" id="fill-mental" style="background:var(--v);width:0%"></div></div></div>
+        <div class="prog-item2"><div class="prog-label2"><span>💪 Físico</span><span id="pct-fisico">0%</span></div><div class="prog-track2"><div class="prog-fill2" id="fill-fisico" style="background:var(--g);width:0%"></div></div></div>
+        <div class="prog-item2"><div class="prog-label2"><span>🎯 Personal</span><span id="pct-personal">0%</span></div><div class="prog-track2"><div class="prog-fill2" id="fill-personal" style="background:var(--p);width:0%"></div></div></div>
+      </div>
+
+      <!-- PERFIL -->
+      <div class="page" id="p-perfil">
+        <div class="profile-top">
+          <div class="avatar-big">🌟</div>
+          <div>
+            <div class="pname" id="profile-display">Soy nuevo</div>
+            <div class="plevel">Nivel <span id="profile-level">1</span> · Explorador</div>
+          </div>
+        </div>
+        <div class="name-edit2">
+          <input type="text" id="name-input" placeholder="Escribe tu nombre..." maxlength="20">
+          <button class="btn-ok" style="width:auto;padding:11px 18px;" onclick="saveName()">Guardar</button>
+        </div>
+        <div class="divider"></div>
+        <div class="sec-label" style="margin-bottom:12px;">Mis logros</div>
+        <div class="badge-grid2" id="badge-grid"></div>
+        <div class="divider"></div>
+        <button class="reset-btn" onclick="confirmReset()"><i class="ti ti-trash" aria-hidden="true"></i> Borrar todo y empezar de cero</button>
+      </div>
+
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <!-- Reset confirmation modal -->
+  <div class="modal-overlay" id="reset-modal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-icon">⚠️</div>
+      <div class="modal-title">¿Borrar todo?</div>
+      <div class="modal-body">Se eliminarán tu racha, XP, nivel, hábitos personalizados y todo tu progreso. Esta acción no se puede deshacer.</div>
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="document.getElementById('reset-modal').classList.remove('open')">Cancelar</button>
+        <button class="modal-confirm" onclick="doReset()">Sí, borrar todo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const tips=[
+  {tag:'Mente sana',color:'purple',title:'Respira antes de reaccionar',text:'Cuando algo te moleste, respira profundo 4 veces. Tu cerebro se calma y piensas más claro. Los más cool no explotan fácil.'},
+  {tag:'Cuerpo activo',color:'green',title:'Muévete aunque sea 20 minutos',text:'No necesitas gym. Caminar, bailar, saltar. Mover tu cuerpo libera endorfinas que te ponen de buenas al instante.'},
+  {tag:'Sueño',color:'blue',title:'El sueño te hace más inteligente',text:'Dormir 8-9 horas no es de flojos. Tu cerebro consolida lo que aprendiste. Apaga el cel 30 min antes de dormir.'},
+  {tag:'Redes sociales',color:'pink',title:'Compara menos, vive más',text:'Lo que ves en Instagram es el 1% de la vida real. Todos tienen sus problemas. Enfócate en tu propio camino.'},
+  {tag:'Hidratación',color:'blue',title:'Toma agua, en serio',text:'El agua mejora tu humor, concentración y piel. Lleva una botella contigo siempre.'},
+  {tag:'Relaciones',color:'purple',title:'Rodéate de quien te impulse',text:'Las personas que te hacen sentir bien y te retan a crecer valen oro.'},
+  {tag:'Estudio',color:'green',title:'Estudia en bloques de 25 min',text:'Pomodoro: 25 min de concentración total, 5 min de descanso. Tu cerebro absorbe mejor así.'},
+  {tag:'Emociones',color:'pink',title:'Escribir libera tu mente',text:'Un diario ayuda a procesar lo que sientes. No tienes que mostrárselo a nadie.'},
+  {tag:'Autoestima',color:'amber',title:'Falla, aprende, repite',text:'Cada error te enseña algo que ningún libro puede. No te claves en el fallo.'},
+  {tag:'Digital',color:'green',title:'Desconéctate una hora al día',text:'Una hora sin celular puede reducir tu ansiedad notablemente. Pruébalo una semana.'},
+];
+const allBadges=[
+  {icon:'🌱',name:'Primer día',sub:'Inicia tu racha',req:s=>s.streak>=1},
+  {icon:'🔥',name:'7 días',sub:'Una semana seguida',req:s=>s.streak>=7},
+  {icon:'⚡',name:'Veloz',sub:'3 hábitos en un día',req:s=>s.doneTodayCount>=3},
+  {icon:'💎',name:'30 días',sub:'Un mes de racha',req:s=>s.streak>=30},
+  {icon:'🏆',name:'Elite',sub:'Nivel 5',req:s=>s.level>=5},
+  {icon:'🧠',name:'Studioso',sub:'500 XP ganados',req:s=>s.xp>=500},
+];
+let state={name:'Soy nuevo',xp:0,level:1,streak:0,
+  habits:[
+    {id:1,name:'Tomar agua (2L)',icon:'💧',done:false,cat:'fisico'},
+    {id:2,name:'Leer 20 minutos',icon:'📚',done:false,cat:'mental'},
+    {id:3,name:'Ejercicio o caminata',icon:'🏃',done:false,cat:'fisico'},
+    {id:4,name:'Sin cel antes de dormir',icon:'📵',done:false,cat:'personal'},
+  ],
+  weekDone:[false,false,false,false,false,false,false],
+  tipIndex:0,doneTodayCount:0,
+  lastCompletedDate:null,
+  streakAwardedToday:false,
+  habitsResetDate:null,
+  totalHabitsDone:0,
+  bestStreak:0,
+  daysActive:0
+};
+try{const s=localStorage.getItem('vp3');if(s)state={...state,...JSON.parse(s)};}catch(e){}
+
+// ── DAILY RESET & STREAK CHECK ──
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function todayWeekIndex(){let d=new Date().getDay();return d===0?6:d-1;} // 0=Mon … 6=Sun
+function checkDailyReset(){
+  const today=todayStr();
+  if(state.habitsResetDate===today)return; // already handled today
+  // reset habits for the new day
+  state.habits=state.habits.map(h=>({...h,done:false}));
+  state.doneTodayCount=0;
+  state.streakAwardedToday=false;
+  state.daysActive=(state.daysActive||0)+1;
+  // check if streak should break: last completed was not yesterday
+  if(state.lastCompletedDate){
+    const last=new Date(state.lastCompletedDate);
+    const t=new Date(today);
+    const diff=Math.round((t-last)/(1000*60*60*24));
+    if(diff>1){state.streak=0;state.weekDone=[false,false,false,false,false,false,false];}
+  }
+  state.habitsResetDate=today;
+  save();
+}
+checkDailyReset();
+function save(){try{localStorage.setItem('vp3',JSON.stringify(state));}catch(e){}}
+const lvlLabels=['Explorador','Aprendiz','Constante','Avanzado','Elite','Leyenda'];
+function lvlLabel(){return lvlLabels[Math.min(state.level-1,lvlLabels.length-1)];}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function updateSidebar(){
+  document.getElementById('sb-name').textContent=state.name;
+  document.getElementById('sb-level').textContent=state.level;
+  document.getElementById('sb-streak').textContent=state.streak;
+  const xpIn=state.xp-((state.level-1)*100),xpNext=state.level*100;
+  document.getElementById('sb-xp').textContent=xpIn+'/'+xpNext;
+  document.getElementById('sb-xp-fill').style.width=Math.min(100,Math.round(xpIn/xpNext*100))+'%';
+  document.getElementById('topbar-badge').textContent='⭐ '+lvlLabel();
+}
+const pageTitles={bienvenida:'Presentación <span>VidaPlus</span>',inicio:'Tips del <span>día</span>',habitos:'Mis <span>hábitos</span>',progreso:'Mi <span>progreso</span>',perfil:'Mi <span>perfil</span>'};
+function goPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  document.getElementById('p-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('topbar-title').innerHTML=pageTitles[id]||id;
+  if(id==='progreso')renderProgress();
+  if(id==='perfil')renderProfile();
+  if(id==='habitos'){renderHabits();updateDayProgress();}
+  if(id==='inicio')renderTips();
+}
+function goWSlide(idx,btn){
+  document.querySelectorAll('.wslide').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.wtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('ws-'+idx).classList.add('active');
+  btn.classList.add('active');
+}
+function renderTips(){
+  const idx=state.tipIndex%tips.length,t=tips[idx];
+  document.getElementById('main-tip-area').innerHTML=`<div class="tip-card"><div class="tip-tag ${t.color}">${t.tag}</div><div class="tip-title">${t.title}</div><div class="tip-body">${t.text}</div></div>`;
+  const extras=[1,2,3,4].map(i=>tips[(idx+i)%tips.length]);
+  document.getElementById('extra-tips-area').innerHTML=extras.map(e=>`<div class="tip-card"><div class="tip-tag ${e.color}">${e.tag}</div><div class="tip-title" style="font-size:15px;">${e.title}</div><div class="tip-body">${e.text}</div></div>`).join('');
+}
+function loadNewTip(){state.tipIndex=(state.tipIndex+1)%tips.length;save();renderTips();toast('✨ Nuevo consejo');}
+function renderHabits(){
+  document.getElementById('habits-grid').innerHTML=state.habits.map(h=>`
+    <div class="habit-row ${h.done?'done':''}" onclick="toggleHabit(${h.id})">
+      <div class="habit-icon2">${h.icon}</div>
+      <div style="flex:1"><div class="habit-name">${h.name}</div><div class="habit-sub">${h.done?'✅ ¡Completado!':'Toca para marcar'}</div></div>
+      <div class="habit-check">${h.done?'<i class="ti ti-check" style="font-size:15px;" aria-hidden="true"></i>':''}</div>
+    </div>`).join('');
+}
+function toggleHabit(id){
+  const h=state.habits.find(x=>x.id===id);if(!h)return;
+  h.done=!h.done;
+  state.xp=Math.max(0,state.xp+(h.done?10:-10));
+  state.level=Math.max(1,Math.floor(state.xp/100)+1);
+  state.doneTodayCount=state.habits.filter(x=>x.done).length;
+  if(h.done){state.totalHabitsDone=(state.totalHabitsDone||0)+1;toast('🔥 +10 XP — ¡así se hace!');}
+  else{state.totalHabitsDone=Math.max(0,(state.totalHabitsDone||0)-1);}
+  // Award streak only once per day when ALL habits are completed
+  if(state.habits.length>0&&state.habits.every(x=>x.done)&&!state.streakAwardedToday){
+    state.streak++;
+    state.streakAwardedToday=true;
+    state.lastCompletedDate=todayStr();
+    state.bestStreak=Math.max(state.bestStreak||0,state.streak);
+    const wi=todayWeekIndex();
+    state.weekDone[wi]=true;
+    toast('🏆 ¡Todos completados! Racha: '+state.streak+' días 🔥');
+  }
+  save();renderHabits();updateSidebar();updateDayProgress();
+}
+function toggleForm(){const f=document.getElementById('add-form');f.classList.toggle('open');if(f.classList.contains('open'))document.getElementById('new-habit-name').focus();}
+function addHabit(){
+  const name=document.getElementById('new-habit-name').value.trim();
+  const icon=document.getElementById('new-habit-icon').value;
+  if(!name){toast('⚠️ Escribe un nombre');return;}
+  state.habits.push({id:Date.now(),name,icon,done:false,cat:'personal'});
+  save();renderHabits();document.getElementById('new-habit-name').value='';toggleForm();toast('✅ Hábito agregado');
+}
+function updateDayProgress(){
+  const total=state.habits.length;
+  const done=state.habits.filter(h=>h.done).length;
+  const pct=total?Math.round(done/total*100):0;
+  const el=document.getElementById('day-pct');
+  const fill=document.getElementById('day-fill');
+  const msg=document.getElementById('day-msg');
+  if(!el)return;
+  el.textContent=pct+'%';
+  fill.style.width=pct+'%';
+  fill.className='day-fill'+(pct===100?' complete':'');
+  const msgs=['¡Empieza tu día con fuerza! 💪','¡Buen comienzo, sigue así!','¡Ya vas a la mitad, no pares!','¡Casi listo, un último esfuerzo!','🎉 ¡Racha asegurada! ¡Eres increíble!'];
+  msg.textContent=pct===100?msgs[4]:pct>=75?msgs[3]:pct>=50?msgs[2]:pct>0?msgs[1]:msgs[0];
+}
+function renderProgress(){
+  document.getElementById('st-streak').textContent=state.streak;
+  document.getElementById('st-today').textContent=state.habits.filter(h=>h.done).length;
+  document.getElementById('st-xp').textContent=state.xp;
+  document.getElementById('st-lvl').textContent=state.level;
+  // Overall ring: score based on streak + xp + level, capped visually at some milestone
+  const maxRef=100; // represent 100 XP as "full ring" for early users, grows naturally
+  const globalPct=Math.min(100,Math.round(((state.streak*3)+(state.xp*0.5)+(state.level*5))/maxRef*10));
+  const circumference=238.76;
+  const offset=circumference-(circumference*globalPct/100);
+  const ring=document.getElementById('ring-fg');
+  const rPct=document.getElementById('ring-pct');
+  if(ring){ring.style.strokeDashoffset=offset;ring.style.stroke=globalPct>=70?'var(--g)':globalPct>=40?'var(--a)':'var(--v2)';}
+  if(rPct)rPct.textContent=globalPct+'%';
+  const ovMsg=document.getElementById('overall-msg');
+  if(ovMsg){
+    const msgs=['¡Cada gran viaje empieza con un paso! 🌱','¡Vas construyendo algo sólido! 🔥','¡A mitad del camino, excelente! ⚡','¡Tu constancia da frutos! 💎','¡Eres un referente de bienestar! 🏆'];
+    ovMsg.textContent=globalPct>=80?msgs[4]:globalPct>=60?msgs[3]:globalPct>=40?msgs[2]:globalPct>=20?msgs[1]:msgs[0];
+  }
+  const ovDays=document.getElementById('ov-days');const ovDone=document.getElementById('ov-done');const ovBest=document.getElementById('ov-best');
+  if(ovDays)ovDays.textContent=state.daysActive||1;
+  if(ovDone)ovDone.textContent=state.totalHabitsDone||0;
+  if(ovBest)ovBest.textContent=state.bestStreak||state.streak;
+  const days=['L','M','X','J','V','S','D'];
+  document.getElementById('week-grid').innerHTML=state.weekDone.map((d,i)=>`<div class="day-dot2 ${d?'done':''} ${i===6?'today':''}"><span>${d?'✓':'·'}</span><span>${days[i]}</span></div>`).join('');
+  const cats={mental:0,fisico:0,personal:0},totals={mental:0,fisico:0,personal:0};
+  state.habits.forEach(h=>{const c=h.cat||'personal';if(totals[c]!==undefined){totals[c]++;if(h.done)cats[c]++;}});
+  ['mental','fisico','personal'].forEach(c=>{
+    const pct=totals[c]?Math.round(cats[c]/totals[c]*100):0;
+    document.getElementById('pct-'+c).textContent=pct+'%';
+    document.getElementById('fill-'+c).style.width=pct+'%';
+  });
+}
+function renderProfile(){
+  document.getElementById('profile-display').textContent=state.name;
+  document.getElementById('profile-level').textContent=state.level;
+  document.getElementById('badge-grid').innerHTML=allBadges.map(b=>{
+    const e=b.req(state);
+    return`<div class="badge2 ${e?'':'locked'}"><div class="badge2-icon">${b.icon}</div><div class="badge2-name">${b.name}</div><div class="badge2-sub">${e?'¡Desbloqueado!':b.sub}</div></div>`;
+  }).join('');
+}
+function saveName(){
+  const val=document.getElementById('name-input').value.trim();
+  if(!val){toast('⚠️ Escribe tu nombre');return;}
+  state.name=val;save();updateSidebar();renderProfile();
+  toast('✅ ¡Nombre guardado, '+val+'!');
+  document.getElementById('name-input').value='';
+}
+function confirmReset(){document.getElementById('reset-modal').classList.add('open');}
+function closeModal(e){if(e.target===document.getElementById('reset-modal'))document.getElementById('reset-modal').classList.remove('open');}
+function doReset(){
+  document.getElementById('reset-modal').classList.remove('open');
+  try{localStorage.removeItem('vp3');}catch(e){}
+  state={name:'Soy nuevo',xp:0,level:1,streak:0,
+    habits:[
+      {id:1,name:'Tomar agua (2L)',icon:'💧',done:false,cat:'fisico'},
+      {id:2,name:'Leer 20 minutos',icon:'📚',done:false,cat:'mental'},
+      {id:3,name:'Ejercicio o caminata',icon:'🏃',done:false,cat:'fisico'},
+      {id:4,name:'Sin cel antes de dormir',icon:'📵',done:false,cat:'personal'},
+    ],
+    weekDone:[false,false,false,false,false,false,false],
+    tipIndex:0,doneTodayCount:0,
+    lastCompletedDate:null,streakAwardedToday:false,habitsResetDate:null,
+    totalHabitsDone:0,bestStreak:0,daysActive:0
+  };
+  save();renderHabits();updateSidebar();updateDayProgress();renderProfile();
+  toast('🗑️ Todo borrado. ¡Nuevo comienzo!');
+}
+renderTips();renderHabits();updateSidebar();updateDayProgress();
+</script>
